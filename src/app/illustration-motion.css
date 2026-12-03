@@ -1,0 +1,208 @@
+.rocket-trail, .rocket-flame, .doodle-effect, .mascot-steam { opacity: 0; }
+[data-doodle] { overflow: visible; }
+.doodle-art, .doodle-effect, .doodle-bolt, .doodle-box-top { transform-box: fill-box; transform-origin: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Animate the artwork inside each SVG. The hover target keeps its original bounds. */
+  :is(
+    .section-heading:hover .section-doodle,
+    :is(.introduction, .focus-card, .speciality-card, .mindset-card, .avatar-card):is(:hover, :focus-within) [data-doodle],
+    :is(.capability-card, .challenge-card, .contact-card):is(:hover, :focus-within) [data-doodle]
+  ):not(.developer-avatar *) {
+    .doodle-effect { animation: doodle-effect .8s ease-out; }
+    &[data-doodle="rocket"] {
+      .rocket-flight { animation: rocket-launch 1.12s cubic-bezier(.24, .62, .28, 1); }
+      .rocket-trail { animation: rocket-trail .72s ease-out .12s; }
+      .rocket-flame { animation: rocket-ignite .65s ease-out; }
+    }
+    &[data-doodle="bolt"] .doodle-bolt { animation: doodle-strike .8s ease-out; }
+    &[data-doodle="bulb"] {
+      .doodle-art { animation: doodle-pop .8s ease-out; }
+      .doodle-bulb { animation: doodle-light .8s ease-out; }
+    }
+    &[data-doodle="puzzle"] {
+      .puzzle-first { animation: puzzle-first .92s ease-in-out; }
+      .puzzle-second { animation: puzzle-second .92s ease-in-out; }
+    }
+    &[data-doodle="laptop"] {
+      .doodle-art { animation: doodle-pop .85s ease-out; }
+      .doodle-screen { animation: doodle-screen .85s ease-in-out; }
+      .doodle-code { animation: mascot-code .85s ease-in-out; }
+    }
+    &[data-doodle="search"] .doodle-art { animation: doodle-scan .95s ease-in-out; }
+    &[data-doodle="shield"] .doodle-art { animation: doodle-block .9s ease-out; }
+    &[data-doodle="boxes"] .doodle-box-top { animation: doodle-stack .9s ease-out; }
+    &[data-doodle="wave"] .doodle-art { transform-origin: 50% 85%; animation: mascot-wave .85s ease-in-out; }
+    &[data-doodle="crown"] .doodle-art { animation: doodle-crown .92s ease-out; }
+    &[data-doodle="spark"] .doodle-art { animation: doodle-twinkle .9s ease-out; }
+    &[data-doodle="coffee"] .doodle-steam { animation: mascot-steam .9s ease-out; }
+    &[data-doodle="mail"] .doodle-art { animation: doodle-mail .9s ease-out; }
+  }
+
+  .years-card:hover .years-arrow { animation: icon-travel .55s ease-out; --icon-x: 6px; --icon-y: 6px; }
+  .introduction:hover .intro-kicker > svg,
+  .online-card:hover .hero-location > svg,
+  .contact-card:hover .contact-status > svg,
+  .about-facts li:hover > svg,
+  .skill-card:hover .skill-icon > svg,
+  .timeline-card:hover .timeline-icon > svg { animation: icon-travel .55s ease-out; }
+  .brand:is(:hover, :focus-visible) > .brand-mark { animation: doodle-crown .6s ease-out; }
+
+  :is(.avatar-card:hover, .about-avatar:hover, .contact-card:is(:hover, :focus-within), .capability-dialog[open]) {
+    .mascot-wave { transform-origin: 185px 174px; animation: mascot-wave .88s ease-in-out; }
+    .mascot-typing-hand { transform-origin: 202px 195px; animation: mascot-type .18s ease-in-out 4; }
+    .mascot-code { animation: mascot-code .8s ease-in-out; }
+
+    .mascot-sip { transform-origin: 163px 185px; animation: mascot-sip 1.4s ease-in-out; }
+    .mascot-sip-arm { transform-origin: 190px 163px; animation: mascot-sip-arm 1.4s ease-in-out; }
+    .mascot-steam { animation: mascot-sip-steam 1.4s ease-out; }
+    [data-pose="coffee"] .mascot-head { transform-origin: 147px 147px; animation: mascot-nod 1.4s ease-in-out; }
+    [data-pose="coffee"] .mascot-neck { transform-origin: 147px 146px; animation: mascot-sip-neck 1.4s ease-in-out; }
+
+    .mascot-prop { transform-origin: 188px 166px; }
+    [data-pose="bulb"] .mascot-prop { animation: mascot-idea 1s ease-out; }
+    [data-pose="shield"] .mascot-prop { animation: mascot-shield .96s ease-in-out; }
+    [data-pose="boxes"] .mascot-prop { animation: mascot-stack .86s ease-out; }
+    [data-pose="search"] .mascot-prop { animation: mascot-search 1.16s ease-in-out; }
+    [data-pose="rocket"] .mascot-character { animation: mascot-boost 1s ease-in-out; }
+    [data-pose="rocket"] .rocket-flame { animation: rocket-ignite .84s ease-out; }
+    [data-pose="rocket"] .rocket-trail { animation: rocket-trail .72s ease-out .12s; }
+    [data-pose="puzzle"] .puzzle-first { animation: puzzle-first .92s ease-in-out; }
+    [data-pose="puzzle"] :is(.puzzle-second, .mascot-grip) { animation: puzzle-second .92s ease-in-out; }
+    [data-pose="mail"] .mascot-prop { animation: mascot-mail 1.03s ease-in-out; }
+  }
+}
+
+@keyframes doodle-strike {
+  0% { transform: translateY(-15px); opacity: .25; }
+  28% { transform: translateY(5px) scaleY(1.13); opacity: 1; }
+  49% { transform: translateY(-4px); }
+  73% { transform: translateY(1px); }
+}
+@keyframes doodle-effect {
+  25%, 45% { opacity: .9; transform: scale(1.04); }
+  to { opacity: 0; transform: scale(1.22); }
+}
+@keyframes doodle-pop {
+  38% { transform: scale(1.17) rotate(-5deg); }
+  68% { transform: scale(.97) rotate(2deg); }
+}
+@keyframes doodle-light {
+  24%, 65% { fill: #FFFDF1; }
+}
+@keyframes doodle-screen {
+  20%, 58% { fill: #83D994; }
+  38% { fill: #E4FFE6; }
+}
+@keyframes doodle-scan {
+  27% { transform: translate(-7px, -4px) rotate(-10deg); }
+  62% { transform: translate(7px, 2px) rotate(8deg); }
+}
+@keyframes doodle-block {
+  24% { transform: translateY(-8px) rotate(-12deg); }
+  43% { transform: translateX(4px) rotate(7deg); }
+  65% { transform: translateX(-2px) rotate(-4deg); }
+}
+@keyframes doodle-stack {
+  27% { transform: translateY(-9px) rotate(-8deg); }
+  60% { transform: translateY(2px); }
+  77% { transform: translateY(-2px); }
+}
+@keyframes doodle-crown {
+  35% { transform: translateY(-7px) rotate(-13deg); }
+  66% { transform: translateY(1px) rotate(8deg); }
+}
+@keyframes doodle-twinkle {
+  23% { transform: scale(.78) rotate(-13deg); }
+  50% { transform: scale(1.28) rotate(17deg); }
+  74% { transform: scale(.92) rotate(-7deg); }
+}
+@keyframes doodle-mail {
+  32% { transform: translate(-3px, 3px) rotate(-11deg); }
+  62% { transform: translate(8px, -10px) rotate(10deg); }
+}
+@keyframes icon-travel {
+  45% { translate: var(--icon-x, 3px) var(--icon-y, -3px); scale: 1.12; }
+}
+@keyframes rocket-launch {
+  15% { transform: translate(-3px, 3px); }
+  50% { transform: translate(19px, -22px); opacity: 1; }
+  66% { transform: translate(27px, -31px); opacity: 0; }
+  67% { transform: translate(-8px, 8px); opacity: 0; }
+  100% { transform: translate(0); opacity: 1; }
+}
+@keyframes rocket-trail {
+  25% { opacity: 1; }
+  75% { opacity: .75; }
+  to { transform: translate(-8px, 8px); opacity: 0; }
+}
+@keyframes rocket-ignite {
+  20%, 48% { opacity: 1; }
+  34% { transform: translate(-4px, 4px); opacity: .75; }
+  to { opacity: 0; }
+}
+@keyframes mascot-wave {
+  22%, 67% { rotate: 10deg; }
+  45%, 82% { rotate: -6deg; }
+}
+@keyframes mascot-type {
+  50% { rotate: 9deg; }
+}
+@keyframes mascot-code {
+  25%, 65% { stroke: #6531c4; }
+  45% { stroke: #171717; }
+}
+@keyframes mascot-sip {
+  32%, 69% { rotate: -90deg; }
+  49%, 59% { rotate: -101deg; }
+}
+@keyframes mascot-sip-arm {
+  32%, 69% { rotate: 79deg; }
+  49%, 59% { rotate: 87deg; }
+}
+@keyframes mascot-steam {
+  35%, 70% { transform: translateY(-8px); opacity: .2; }
+}
+@keyframes mascot-sip-steam {
+  75% { opacity: 0; }
+  88% { opacity: .6; }
+  100% { transform: translateY(-5px); opacity: 0; }
+}
+@keyframes mascot-sip-neck {
+  32%, 69% { scale: 1 .48; }
+}
+@keyframes mascot-nod {
+  34%, 65% { transform: rotate(4deg); }
+}
+@keyframes mascot-idea {
+  35%, 60% { rotate: 23deg; filter: drop-shadow(0 0 5px #ffb400); }
+}
+@keyframes mascot-shield {
+  30%, 62% { rotate: 46deg; }
+}
+@keyframes mascot-stack {
+  27% { rotate: 34deg; }
+  54% { rotate: -5deg; }
+  72% { rotate: 9deg; }
+}
+@keyframes mascot-search {
+  25% { rotate: 55deg; }
+  55% { rotate: 96deg; }
+  78% { rotate: 68deg; }
+}
+@keyframes mascot-boost {
+  18% { transform: translate(-3px, 2px); }
+  50%, 60% { transform: translate(13px, -20px); }
+}
+@keyframes puzzle-first {
+  28% { transform: translate(-6px, -3px); }
+  59% { transform: translate(2px, 1px); }
+}
+@keyframes puzzle-second {
+  28% { transform: translate(7px, 4px); }
+  59% { transform: translate(-2px, -1px); }
+}
+@keyframes mascot-mail {
+  38%, 60% { rotate: 43deg; }
+  48% { rotate: 50deg; }
+}
