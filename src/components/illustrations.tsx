@@ -1,4 +1,5 @@
 import type { Prop } from "@/data/work";
+import type { professionalStrengths } from "@/data/profile";
 
 export function Doodle({ kind, className }: { kind: Prop | "crown" | "spark" | "bolt"; className?: string }) {
   const drawings = {
@@ -71,6 +72,34 @@ export function Doodle({ kind, className }: { kind: Prop | "crown" | "spark" | "
   return <svg viewBox="0 0 66 66" className={className} data-doodle={kind} aria-hidden="true" fill="none" stroke="#171717" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round"><g className="doodle-art">{drawings[kind]}</g></svg>;
 }
 
+export function StrengthIcon({ kind }: { kind: (typeof professionalStrengths)[number]["id"] }) {
+  const drawings = {
+    communication: <>
+      <path d="M5 3h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2Z" />
+      <path d="M7 8h10" />
+      <path d="M7 13h7" />
+    </>,
+    requirements: <>
+      <path d="M9 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3" />
+      <rect x="8" y="2" width="8" height="4" rx="1.5" />
+      <path d="M13 11h3m-3 6h3" />
+      <path d="M8.5 11h.1m-.1 6h.1" />
+        </>,
+    collaboration: <>
+      <g><circle cx="8" cy="8" r="3" /><path d="M2 21v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2" /></g>
+      <g><circle cx="17.5" cy="9" r="2.5" /><path d="M17 15h.5a4.5 4.5 0 0 1 4.5 4.5V21" /></g>
+    </>,
+    problemSolving: <g><circle cx="10" cy="10" r="6" /><path d="m14.25 14.25 5.5 5.5" /></g>,
+    ownership: <>
+      <path d="M4 22V3" />
+      <path d="M4 4c6-4 10 4 16 0v10c-6 4-10-4-16 0" />
+    </>,
+  };
+  return <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    {drawings[kind]}
+  </svg>;
+}
+
 const propPlacement = {
   bulb: { x: 154, y: 141 },
   shield: { x: 141, y: 153 },
@@ -81,7 +110,7 @@ const propPlacement = {
   mail: { x: 134, y: 151 },
 } as const;
 
-export function DeveloperAvatar({ pose = "wave", label }: { pose?: Prop; label?: string }) {
+export function DeveloperAvatar({ pose = "wave", label }: { pose?: Prop | "video-call"; label?: string }) {
   return (
     <svg viewBox="0 0 286 250" className="developer-avatar" data-pose={pose} role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
       <g stroke="#171717" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
@@ -101,7 +130,13 @@ export function DeveloperAvatar({ pose = "wave", label }: { pose?: Prop; label?:
           <g className="mascot-head">
             <path d="M99 112c-18-40 0-69 22-74 7-15 31-16 45-7 24-1 39 19 31 43 2 21-3 41-12 47Z" fill="#171717" />
             <path d="M112 102c-15-11-23 5-13 17 3 4 7 5 13 5 7 21 27 29 45 24 16-4 27-18 29-36 13-3 15-19 7-21-2-1-5 0-8 2l-2-27c-15 8-27 5-41-2-4 12-15 19-29 20Z" fill="#FFC399" />
-            <path d="M115 82c-4 12-2 18-2 29m-9-4 5 6m78-14 4-4M124 91l9-3m27-3 10 1m-28 23-2 7 7 1m-10 9c7 6 15 5 20-3" fill="none" />
+            <path d="M115 82c-4 12-2 18-2 29m-9-4 5 6m78-14 4-4M124 91l9-3m27-3 10 1m-28 23-2 7 7 1" fill="none" />
+            {pose === "video-call" ? <>
+              <path d="M138 128q10 2 20-1-4 4-11 4-5 0-9-3Z" fill="#171717" stroke="none" />
+              <path d="M176 48c16 5 22 19 22 42m0 19c0 12-9 17-25 17" fill="none" />
+              <rect x="190" y="86" width="13" height="25" rx="6" fill="#5298F5" />
+              <path d="M170 126h5" strokeWidth="5" />
+            </> : <path d="M137 126c7 6 15 5 20-3" fill="none" />}
             <circle cx="129" cy="102" r="2.5" fill="#171717" /><circle cx="165" cy="99" r="2.5" fill="#171717" />
             <path d="M119 96h21v7c0 5-3 8-8 8h-5c-5 0-8-4-8-8Zm34-2h21v7c0 5-3 8-8 8h-5c-5 0-8-4-8-8Zm-13 5c4-3 9-3 13-1m-34 1-8-2" fill="none" />
             <path d="M106 65c6-13 15-14 25-15m18-7c8-2 15-1 21 2" fill="none" stroke="#68616f" />
@@ -112,9 +147,10 @@ export function DeveloperAvatar({ pose = "wave", label }: { pose?: Prop; label?:
             <path d="M212 130c-4-11-16-17-13-24 4-7 12 0 17 6l-2-28c0-7 9-8 10-1l3 19 3-27c1-7 10-6 10 1l-1 27 7-20c2-6 10-4 9 2l-5 23 6-7c5-5 11 1 8 6l-15 23c-3 5-7 8-10 9-8 2-19-1-27-9Z" fill="#FFC399" />
             <path d="M217 117c8-2 14 1 17 6m33-39 7-5m-5 14 10-1" fill="none" />
           </g>}
-          {(pose === "wave" || pose === "laptop") && <>
+          {(pose === "wave" || pose === "laptop" || pose === "video-call") && <>
             <path d="M102 191c-1-5 3-10 8-10h77c5 0 8 4 7 9l-7 30h-78Z" fill="#FFF5DC" />
-            <path className="mascot-code" d="m142 193-7 6 7 6m14-12 7 6-7 6m-5-14-4 17" fill="none" />
+            {pose === "video-call" ? <path d="M136 194h16v11h-16Zm16 4 9-4v11l-9-4M196 184c5 9 8 21 9 34" fill="none" />
+              : <path className="mascot-code" d="m142 193-7 6 7 6m14-12 7 6-7 6m-5-14-4 17" fill="none" />}
             <path d="M90 220h109v6H90Z" fill="none" />
             {pose === "laptop" && <g className="mascot-typing-hand">
               <path d="M197 179c8 5 15 14 16 24 1 8-5 14-13 14h-9v-12" fill="#AC96F5" />
@@ -133,7 +169,7 @@ export function DeveloperAvatar({ pose = "wave", label }: { pose?: Prop; label?:
               <path className="mascot-steam" d="M131 168c-7-4 0-8-5-13m12 13c-7-4 0-8-5-13" fill="none" stroke="#7A5450" strokeWidth="2.4" />
             </g>
           </g>}
-          {pose !== "wave" && pose !== "laptop" && pose !== "coffee" && <g className="mascot-prop">
+          {pose !== "wave" && pose !== "laptop" && pose !== "coffee" && pose !== "video-call" && <g className="mascot-prop">
             <path d="M188 164c15 6 24 15 25 25 1 12-8 19-21 17-7-1-13-5-18-10l9-13" fill="#AC96F5" />
             <path d="m185 185-8 14" fill="none" />
             <svg {...propPlacement[pose]} width="62" height="62" viewBox="0 0 66 66" overflow="visible">
@@ -142,6 +178,15 @@ export function DeveloperAvatar({ pose = "wave", label }: { pose?: Prop; label?:
             <path className="mascot-grip" d="M184 181c4-1 8 2 8 6 0 5-4 8-9 9-4 0-7-1-7-4 0-2 2-3 4-4-4 0-5-3-3-5 1-1 4-2 7-2Z" fill="#FFC399" />
           </g>}
         </g>
+        {pose === "video-call" && <g>
+          <rect x="210" y="32" width="64" height="52" rx="9" fill="#FFF5DC" />
+          <circle cx="242" cy="52" r="8" fill="#FFC399" />
+          <path d="M228 74c0-15 28-15 28 0Z" fill="#83D994" />
+          <path d="M232 84l-11 9v-9" fill="#FFF5DC" />
+          <g fill="none">
+            <path d="M216 119v6" /><path d="M224 114v16" /><path d="M232 110v24" /><path d="M240 116v12" />
+          </g>
+        </g>}
         <path d="M29 226h224m-211 8h45m123 0h25" fill="none" />
       </g>
     </svg>
@@ -149,51 +194,52 @@ export function DeveloperAvatar({ pose = "wave", label }: { pose?: Prop; label?:
 }
 
 const backgroundStickers = [
-  { side: "left", top: 1.2, rotate: -13,
-    art: <><path fill="var(--pink)" d="M8 13h6V8h10v5h6v-5h10v5h6v13h-6v6h-6v6h-6v6h-4v-6h-6v-6h-6v-6H8Z" /><path d="M13 21v-5h6m34 13v10m-5-5h10" /></>,
+  { name: "heart", side: "left", top: 1.2, rotate: -13,
+    art: <><path data-motion="heartbeat" fill="var(--pink)" d="M8 13h6V8h10v5h6v-5h10v5h6v13h-6v6h-6v6h-6v6h-4v-6h-6v-6h-6v-6H8Z" /><path d="M13 21v-5h6m34 13v10m-5-5h10" /></>,
   },
-  { side: "right", top: 3.8, rotate: 12,
-    art: <><rect fill="var(--purple)" x="10" y="5" width="39" height="53" rx="8" /><rect fill="var(--green)" x="16" y="11" width="27" height="23" rx="4" /><path d="m23 21 4 3-4 3m7 0h5M19 43v8m-4-4h8" /><circle fill="var(--pink)" cx="39" cy="46" r="3" /><path d="M55 11v8m-4-4h8" /></>,
+  { name: "handheld", side: "right", top: 3.8, rotate: 12,
+    art: <><rect fill="var(--purple)" x="10" y="5" width="39" height="53" rx="8" /><rect data-motion="screen" fill="var(--green)" x="16" y="11" width="27" height="23" rx="4" /><path data-motion="screen-code" d="m23 21 4 3-4 3m7 0h5" /><path d="M19 43v8m-4-4h8" /><circle fill="var(--pink)" cx="39" cy="46" r="3" /><path d="M55 11v8m-4-4h8" /></>,
   },
-  { side: "left", top: 15, rotate: -9,
-    art: <><path fill="var(--blue)" d="M11 29C11 17 21 9 31 9s20 8 20 20v12h-7V30c0-8-5-14-13-14s-13 6-13 14v11h-7Z" /><rect fill="var(--purple)" x="7" y="32" width="13" height="18" rx="5" /><rect fill="var(--pink)" x="42" y="32" width="13" height="18" rx="5" /><path d="M32 44v12m-6-6h12" /></>,
+  { name: "headphones", side: "left", top: 15, rotate: -9,
+    art: <><path fill="var(--blue)" d="M11 29C11 17 21 9 31 9s20 8 20 20v12h-7V30c0-8-5-14-13-14s-13 6-13 14v11h-7Z" /><rect fill="var(--purple)" x="7" y="32" width="13" height="18" rx="5" /><rect fill="var(--pink)" x="42" y="32" width="13" height="18" rx="5" /><path data-motion="audio" d="M26 47v6m6-9v12m6-9v6" /></>,
   },
-  { side: "right", top: 22, rotate: 17,
-    art: <><path fill="var(--yellow)" d="M31 6c1 15 7 21 22 23-15 2-21 8-22 23-2-15-8-21-23-23C23 27 29 21 31 6Z" /><path fill="var(--pink)" d="M50 2c1 7 3 9 10 10-7 1-9 3-10 10-1-7-3-9-10-10 7-1 9-3 10-10Z" /><path d="M16 47v10m-5-5h10" /></>,
+  { name: "sparkles", side: "right", top: 22, rotate: 17,
+    art: <><path data-motion="twinkle" fill="var(--yellow)" d="M31 6c1 15 7 21 22 23-15 2-21 8-22 23-2-15-8-21-23-23C23 27 29 21 31 6Z" /><path data-motion="twinkle" fill="var(--pink)" d="M50 2c1 7 3 9 10 10-7 1-9 3-10 10-1-7-3-9-10-10 7-1 9-3 10-10Z" /><path d="M16 47v10m-5-5h10" /></>,
   },
-  { side: "left", top: 33, rotate: -14,
-    art: <><rect fill="var(--orange)" x="7" y="13" width="50" height="35" rx="7" /><rect fill="var(--canvas)" x="15" y="20" width="34" height="13" rx="5" /><path fill="var(--purple)" d="m19 47 4-9h18l4 9Z" /><circle cx="23" cy="27" r="3" /><circle cx="41" cy="27" r="3" /><path d="M27 27h10" /></>,
+  { name: "cassette", side: "left", top: 33, rotate: -14,
+    art: <><rect fill="var(--orange)" x="7" y="13" width="50" height="35" rx="7" /><rect fill="var(--canvas)" x="15" y="20" width="34" height="13" rx="5" /><path fill="var(--purple)" d="m19 47 4-9h18l4 9Z" /><g data-motion="reel"><circle cx="23" cy="27" r="4" /><path d="M23 23v3" strokeWidth="1.7" /></g><g data-motion="reel"><circle cx="41" cy="27" r="4" /><path d="M41 23v3" strokeWidth="1.7" /></g><path d="M27 27h10" /></>,
   },
-  { side: "right", top: 40, rotate: 11,
-    art: <><path fill="var(--green)" d="m16 8 32 25-17 3-7 16Z" /><path fill="var(--purple)" d="m30 36 7 12-4 3-7-11" /><path d="M48 7v12m-6-6h12M10 25v8m-4-4h8" /></>,
+  { name: "cursor", side: "right", top: 40, rotate: 11,
+    art: <><g data-motion="cursor-click"><path fill="var(--green)" d="m16 8 32 25-17 3-7 16Z" /><path fill="var(--purple)" d="m30 36 7 12-4 3-7-11" /></g><path data-motion="click-rays" d="M48 7v12m-6-6h12M10 25v8m-4-4h8" /></>,
   },
-  { side: "left", top: 50, rotate: 11,
-    art: <><path fill="var(--green)" d="M11 8h35l9 9v33a5 5 0 0 1-5 5H11a5 5 0 0 1-5-5V13a5 5 0 0 1 5-5Z" /><path fill="var(--purple)" d="M18 8h23v19H18Z" /><path fill="var(--canvas)" d="M15 37h30v18H15Z" /><path d="M33 12v10M21 44h17m-17 5h12" /></>,
+  { name: "floppy", side: "left", top: 50, rotate: 11,
+    art: <><path fill="var(--green)" d="M11 8h35l9 9v33a5 5 0 0 1-5 5H11a5 5 0 0 1-5-5V13a5 5 0 0 1 5-5Z" /><path fill="var(--purple)" d="M18 8h23v19H18Z" /><path fill="var(--canvas)" d="M15 37h30v18H15Z" /><path d="M33 12v10M21 44h17m-17 5h12" /><circle data-motion="drive-light" cx="47" cy="31" r="2.6" stroke="none" fill="var(--yellow)" /></>,
   },
-  { side: "right", top: 57, rotate: -14,
-    art: <><path fill="var(--blue)" d="M9 22c1-8 7-12 14-10l9 4 9-4c7-2 13 2 14 10l4 21c1 6-4 9-8 5L40 37H24L13 48c-4 4-9 1-8-5Z" /><path d="M20 22v12m-6-6h12" /><circle fill="var(--pink)" cx="45" cy="23" r="3" /><circle fill="var(--yellow)" cx="51" cy="30" r="3" /><path d="M29 29h7" /></>,
+  { name: "controller", side: "right", top: 57, rotate: -14,
+    art: <><path fill="var(--blue)" d="M9 22c1-8 7-12 14-10l9 4 9-4c7-2 13 2 14 10l4 21c1 6-4 9-8 5L40 37H24L13 48c-4 4-9 1-8-5Z" /><path d="M20 22v12m-6-6h12" /><circle data-motion="controller-tap" fill="var(--pink)" cx="45" cy="23" r="3" /><circle data-motion="controller-tap" fill="var(--yellow)" cx="51" cy="30" r="3" /><path d="M29 29h7" /></>,
   },
-  { side: "left", top: 66, rotate: -18,
-    art: <><circle fill="var(--purple)" cx="31" cy="32" r="17" /><ellipse cx="31" cy="32" rx="28" ry="7" transform="rotate(-27 31 32)" /><path fill="var(--yellow)" d="M47 5c1 7 3 9 10 10-7 1-9 3-10 10-1-7-3-9-10-10 7-1 9-3 10-10Z" /><path d="M14 47v9m-5-5h10" /></>,
+  { name: "planet", side: "left", top: 66, rotate: -18,
+    art: <><circle fill="var(--purple)" cx="31" cy="32" r="17" /><g data-motion="orbital-ring"><ellipse cx="31" cy="32" rx="28" ry="7" transform="rotate(-27 31 32)" /><circle fill="var(--yellow)" cx="55" cy="20" r="3" strokeWidth="1.6" /></g><path fill="var(--yellow)" d="M47 5c1 7 3 9 10 10-7 1-9 3-10 10-1-7-3-9-10-10 7-1 9-3 10-10Z" /><path d="M14 47v9m-5-5h10" /></>,
   },
-  { side: "right", top: 73, rotate: -10,
-    art: <><circle cx="31" cy="31" r="24" fill="var(--yellow)" /><path d="M21 32c2 9 17 9 20 0m-20-8h1m18 0h1" /><path fill="var(--pink)" d="M50 38c1 7 3 9 10 10-7 1-9 3-10 10-1-7-3-9-10-10 7-1 9-3 10-10Z" /></>,
+  { name: "smile", side: "right", top: 73, rotate: -10,
+    art: <><circle cx="31" cy="31" r="24" fill="var(--yellow)" /><path d="M21 32c2 9 17 9 20 0" /><g data-motion="blink" fill="currentColor" stroke="none"><circle cx="21" cy="24" r="1.7" /><circle cx="41" cy="24" r="1.7" /></g><path fill="var(--pink)" d="M50 38c1 7 3 9 10 10-7 1-9 3-10 10-1-7-3-9-10-10 7-1 9-3 10-10Z" /></>,
   },
-  { side: "left", top: 83, rotate: -15,
-    art: <><path fill="var(--blue)" d="M13 18h9l4-7h15l4 7h7a6 6 0 0 1 6 6v22a6 6 0 0 1-6 6H13a6 6 0 0 1-6-6V24a6 6 0 0 1 6-6Z" /><circle fill="var(--purple)" cx="32" cy="35" r="11" /><circle fill="var(--canvas)" cx="32" cy="35" r="5" /><path d="M46 24h4" /></>,
+  { name: "camera", side: "left", top: 83, rotate: -15,
+    art: <><path fill="var(--blue)" d="M13 18h9l4-7h15l4 7h7a6 6 0 0 1 6 6v22a6 6 0 0 1-6 6H13a6 6 0 0 1-6-6V24a6 6 0 0 1 6-6Z" /><circle fill="var(--purple)" cx="32" cy="35" r="11" /><circle fill="var(--canvas)" cx="32" cy="35" r="5" /><path d="M46 24h4" /><path data-motion="shutter" fill="var(--yellow)" d="M53 4c1 6 4 8 9 9-5 1-8 3-9 9-1-6-4-8-9-9 5-1 8-3 9-9Z" strokeWidth="1.8" /></>,
   },
-  { side: "right", top: 92, rotate: 12,
-    art: <><path fill="var(--green)" d="M13 28C13 17 21 9 32 9s19 8 19 19c0 9-10 21-19 26-9-5-19-17-19-26Z" /><path fill="var(--ink)" d="M20 27c5-4 10 1 11 7-6 2-11-1-11-7Zm24 0c-5-4-10 1-11 7 6 2 11-1 11-7Z" /><path d="M1 15h10m-5-5v10m47 22h10m-5-5v10" /></>,
+  { name: "alien", side: "right", top: 92, rotate: 12,
+    art: <><path fill="var(--green)" d="M13 28C13 17 21 9 32 9s19 8 19 19c0 9-10 21-19 26-9-5-19-17-19-26Z" /><path data-motion="blink" fill="var(--ink)" d="M20 27c5-4 10 1 11 7-6 2-11-1-11-7Zm24 0c-5-4-10 1-11 7 6 2 11-1 11-7Z" /><path data-motion="alien-signal" d="M1 15h10m-5-5v10m47 22h10m-5-5v10" /></>,
   },
 ] as const;
 
 export function BackgroundCanvas() {
   return <div className="background-canvas" aria-hidden="true">
-    {backgroundStickers.map(({ side, top, rotate, art }, index) => <svg
+    {backgroundStickers.map(({ name, side, top, rotate, art }, index) => <svg
       className="background-sticker"
       data-side={side}
       focusable="false"
-      key={top}
+      data-sticker={name}
+      key={name}
       style={{ top: `${top}%`, rotate: `${rotate}deg`, animationDelay: `${-index * .64}s` }}
       viewBox="0 0 64 64"
       fill="none"

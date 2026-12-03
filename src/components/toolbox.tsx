@@ -2,17 +2,12 @@
 
 import { useState } from "react";
 import { Braces, CodeXml, Database, Gauge, Layers3, Plug, Server, Shield, Terminal, Wrench } from "lucide-react";
-import { explorationTools, professionalTools, skillCategories } from "@/data/skills";
+import { skillCategories } from "@/data/skills";
 import { TechnologyBadge } from "./technology";
 
 const icons = [Braces, CodeXml, Server, Database, Layers3, Terminal, Gauge, Shield, Plug, Wrench];
 const filters = [{ id: "all", label: "All" }, ...skillCategories] as const;
 type Filter = (typeof filters)[number]["id"];
-const experienceGroups = [
-  { label: "Professional work", includes: (tool: string) => professionalTools.has(tool) },
-  { label: "Hands-on exploration", includes: (tool: string) => explorationTools.has(tool) },
-  { label: "To confirm", includes: (tool: string) => !professionalTools.has(tool) && !explorationTools.has(tool) },
-];
 
 export function Toolbox() {
   const [filter, setFilter] = useState<Filter>("all");
@@ -26,15 +21,18 @@ export function Toolbox() {
     <div className="toolbox-grid" key={filter}>
       {categories.map((category) => {
         const Icon = icons[skillCategories.indexOf(category)];
+        const experienceGroups = [
+          { label: "Professional work", tools: category.professional },
+          { label: "Hands-on exploration", tools: "exploration" in category ? category.exploration : [] },
+        ];
         return <article className="card skill-card" key={category.id}>
           <h3><span className="skill-icon"><Icon size={20} aria-hidden="true" /></span>{category.title}</h3>
-          {experienceGroups.map(({ label, includes }) => {
-            const tools = category.tools.filter(includes);
-            return tools.length > 0 && <div className="skill-group" key={label}>
+          {experienceGroups.map(({ label, tools }) =>
+            tools.length > 0 && <div className="skill-group" key={label}>
               <h4>{label}</h4>
               <div className="badge-list">{tools.map((name) => <TechnologyBadge key={name} name={name} detail={label} />)}</div>
-            </div>;
-          })}
+            </div>
+          )}
         </article>;
       })}
     </div>

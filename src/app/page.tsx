@@ -1,5 +1,6 @@
 import { BackgroundCanvas } from "@/components/illustrations";
 import { Navbar } from "@/components/navigation";
+import { PointerEffects } from "@/components/pointer-effects";
 import { About, Challenges, Contact, Experience, Footer, Hero, Skills, Work } from "@/components/portfolio";
 import { profile, siteUrl } from "@/data/profile";
 
@@ -18,6 +19,7 @@ export default function Home() {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }} />
     <a className="skip-link button" href="#main">Skip to content</a>
     <BackgroundCanvas />
+    <PointerEffects />
     <Navbar brand={profile.brand} />
     <main id="main" tabIndex={-1}>
       <Hero />

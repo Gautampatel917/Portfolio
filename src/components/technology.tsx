@@ -6,7 +6,8 @@ import {
   SiHtml5, SiJavascript, SiLighthouse, SiLinux, SiMariadb, SiMongodb, SiMysql, SiNextdotjs,
   SiNodedotjs, SiNpm, SiPayloadcms, SiPhp, SiPostgresql, SiPostman, SiPrestashop, SiReact,
   SiResend, SiShadcnui, SiSwiper, SiTailwindcss, SiTanstack, SiTypescript, SiVercel,
-  SiVuedotjs, SiWordpress, SiZod,
+  SiVuedotjs, SiWordpress, SiZod, SiDrizzle, SiFirebase, SiGoogleanalytics, SiGooglesearchconsole,
+  SiJest, SiJsonwebtokens, SiOllama, SiPrisma, SiRender, SiStoryblok, SiStripe, SiVitest,
 } from "react-icons/si";
 import { VscVscode } from "react-icons/vsc";
 
@@ -22,7 +23,10 @@ const logos: Record<string, IconType> = {
   DigitalOcean: SiDigitalocean, Lighthouse: SiLighthouse, Cloudinary: SiCloudinary, Resend: SiResend,
   Git: SiGit, GitHub: SiGithub, "GitHub CLI": SiGithub, Postman: SiPostman, "VS Code": VscVscode,
   Cursor: SiCursor, "Claude Code": SiClaude, "Chrome DevTools": SiGooglechrome, npm: SiNpm,
-  "npm Audit": SiNpm, ESLint: SiEslint,
+  "npm Audit": SiNpm, ESLint: SiEslint, JWT: SiJsonwebtokens, Prisma: SiPrisma, "Drizzle ORM": SiDrizzle,
+  Storyblok: SiStoryblok, Stripe: SiStripe, Firebase: SiFirebase, Render: SiRender,
+  "Google Analytics": SiGoogleanalytics, "Google Search Console": SiGooglesearchconsole,
+  Vitest: SiVitest, Jest: SiJest, Ollama: SiOllama,
 };
 
 export function TechnologyBadge({ name, detail }: { name: string; detail?: string }) {

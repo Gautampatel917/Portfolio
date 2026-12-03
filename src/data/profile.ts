@@ -5,7 +5,7 @@ type Profile = {
   title: string;
   location: string;
   years: string;
-  slogan: string;
+  slogan: { lead: string; highlight: string };
   motto: string;
   email?: string;
   linkedIn?: string;
@@ -22,14 +22,25 @@ export const profile: Profile = {
   title: "Full-Stack Developer",
   location: "Gujarat, India",
   years: "1.5+",
-  slogan: "I turn ideas into digital experiences.",
+  slogan: { lead: "I turn requirements into", highlight: "reliable software." },
   motto: "Build. Debug. Optimise. Repeat.",
-  email: "patelgautam123@outlook.com",
-  linkedIn: "https://www.linkedin.com/in/gautam-malaviya-957bb924a",
+  email: "gautampatel.dev@gmail.com",
+  linkedIn: "https://www.linkedin.com/in/gautam-malaviya/",
   gitHub: "https://github.com/Gautampatel917",
+  cv: "/documents/Gautam-Malaviya-Resume.pdf",
+  employer: "Encircle Technologies",
+  employmentDates: "November 2025–Present",
 };
 
-export const intro = "I'm a Full-Stack Developer with professional experience building, integrating and improving production web applications. From modern frontend interfaces and backend systems to CMS integrations, technical SEO and application security, I enjoy solving real-world engineering challenges.";
+export const intro = `I’m ${profile.firstName}. I build B2B SaaS platforms and content-driven applications. I work directly with clients to clarify what they need, then collaborate with my team to ship and improve the features I own.`;
+
+export const professionalStrengths = [
+  { id: "communication", title: "Client communication", description: "Explain technical trade-offs in plain language and keep clients informed as decisions change.", tone: "yellow" },
+  { id: "requirements", title: "Requirement analysis", description: "Ask clarifying questions, turn client feedback into actionable requirements, and flag edge cases early.", tone: "pink" },
+  { id: "collaboration", title: "Team collaboration", description: "Coordinate with designers and developers to resolve blockers and carry decisions through to implementation.", tone: "green" },
+  { id: "problemSolving", title: "Problem-solving", description: "Trace production issues to their root cause and verify the fix against the original failure.", tone: "blue" },
+  { id: "ownership", title: "Ownership", description: "Follow assigned features from the first discussion through implementation, testing, and delivery.", tone: "purple" },
+] as const;
 
 export const about = [
   "I'm a Full-Stack Developer based in Gujarat, India, with professional experience building and maintaining production web applications.",
@@ -39,17 +50,24 @@ export const about = [
 ];
 
 export const experience = {
-  description: "Developing, maintaining and improving production web applications across multiple industries.",
+  description: "Developing and maintaining B2B SaaS platforms, enterprise websites and content-driven applications.",
   responsibilities: [
     "Developing reusable frontend components", "Implementing backend functionality",
     "Integrating third-party APIs", "Working with content management systems",
     "Implementing authentication and permission management", "Investigating production issues",
     "Improving application security", "Optimising website performance", "Implementing technical SEO",
-    "Managing version control", "Working with staging and production deployments",
-    "Collaborating with developers, designers and project managers",
+    "Contributing to testing and database management", "Working with staging and production deployments",
+    "Gathering requirements and discussing technical options with clients",
+    "Coordinating with teams and taking ownership of assigned features",
   ],
+  internship: {
+    title: "Software Developer Intern",
+    dates: "April 2025–October 2025",
+    description: "Contributed to full-stack development, CMS integrations and responsive interfaces.",
+  },
   education: "Bachelor of Computer Applications (BCA)",
-  educationDates: "2022–2025",
+  educationDates: "2023–2025",
+  institution: "Saurashtra University · Kamani Science College, Gujarat",
 };
 
 export const basePath = process.env.NEXT_PUBLIC_PORTFOLIO_BASE_PATH ?? "/Portfolio";

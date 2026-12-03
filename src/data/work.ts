@@ -18,10 +18,14 @@ export const capabilities: Capability[] = [
   {
     id: "full-stack", title: "Full-Stack Applications", tone: "pink", visual: "laptop",
     overview: "Building end-to-end web applications using modern frontend and backend technologies.",
-    tools: ["MongoDB", "Express.js", "React.js", "Node.js", "Next.js", "TypeScript"],
-    responsibilities: ["Developing reusable frontend components", "Implementing backend functionality"],
-    challenge: "Keeping frontend and backend behaviour consistent as application features evolve.",
-    approach: "Built reusable frontend components and connected them to backend functionality.",
+    tools: ["MongoDB", "Express.js", "React.js", "Node.js", "Next.js", "TypeScript", "PostgreSQL", "Drizzle ORM"],
+    responsibilities: [
+      "Developing reusable frontend components",
+      "Implementing backend functionality and building client and admin workflows",
+      "Contributing to sign-in, patient messaging, notification settings and validation in a healthcare platform",
+    ],
+    challenge: "Supporting project ordering, design workflows and subscriptions across client and admin portals for a B2B SaaS platform.",
+    approach: "Contributed to client and admin workflows and dynamic roles and permissions in the project and subscription management platform.",
   },
   {
     id: "wordpress", title: "WordPress Integration", tone: "yellow", visual: "puzzle",
@@ -34,10 +38,10 @@ export const capabilities: Capability[] = [
   {
     id: "headless", title: "Headless CMS Development", tone: "blue", visual: "bulb",
     overview: "Building dynamic content-driven applications, custom content models and reusable content structures.",
-    tools: ["Payload CMS", "WordPress", "Headless CMS", "REST APIs"],
-    responsibilities: ["Defining content models", "Building reusable content structures"],
-    challenge: "Representing content so it can be reused across application views.",
-    approach: "Built dynamic applications around custom models and reusable content structures.",
+    tools: ["Payload CMS", "WordPress", "Headless CMS", "REST APIs", "Next.js", "MongoDB", "Cloudinary"],
+    responsibilities: ["Defining content models", "Building reusable content structures", "Developing protected partner resources and media workflows"],
+    challenge: "Give travel agents and media partners access to the right resources in a private hospitality portal.",
+    approach: "Developed protected resources, role-based access, advanced filtering, media management and bulk downloads.",
   },
   {
     id: "containers", title: "Containerisation", tone: "green", visual: "boxes",
@@ -82,10 +86,10 @@ export const capabilities: Capability[] = [
   {
     id: "integrations", title: "Third-Party Integrations", tone: "pink", visual: "puzzle",
     overview: "Connecting external APIs and third-party services with web applications.",
-    tools: ["REST APIs", "GraphQL", "Cloudinary", "Resend", "reCAPTCHA"],
+    tools: ["REST APIs", "GraphQL", "Cloudinary", "Resend", "reCAPTCHA", "Stripe"],
     responsibilities: ["Integrating external APIs", "Connecting applications to third-party services"],
-    challenge: "Making external functionality available through an application.",
-    approach: "Integrated third-party APIs and services into web applications.",
+    challenge: "Support subscription billing in a B2B SaaS platform and media management in a private hospitality portal.",
+    approach: "Contributed to a platform supporting Stripe payments and developed media workflows on a portal that used Cloudinary.",
   },
   {
     id: "cloud", title: "Cloud & Deployment", tone: "purple", visual: "rocket",

@@ -26,8 +26,8 @@ The static preview uses `http://127.0.0.1:4173/Portfolio/`.
 
 ## Content updates
 
-- Edit [`profile.ts`](src/data/profile.ts) to update branding, contact links, employment and CV availability. Set `cv` to a path such as `/documents/gautam-malaviya-cv.pdf` after adding the updated PDF under `public/documents/`. The download actions appear automatically.
-- Review [`skills.ts`](src/data/skills.ts) against Gautam’s current toolbox. The site distinguishes professional work, hands-on exploration and tools still to confirm.
+- Edit [`profile.ts`](src/data/profile.ts) to update branding, contact links, employment and CV availability. Set `cv` to a path such as `/documents/gautam-malaviya-cv.pdf` after adding the updated PDF under `public/documents/`. The download actions appear automatically and currently use `/documents/Gautam-Malaviya-Resume.pdf`.
+- Edit [`skills.ts`](src/data/skills.ts) to update the Toolbox’s Professional work and Hands-on exploration groups.
 - Add confirmed employer and employment dates to the profile when available. Update capability and challenge descriptions in [`work.ts`](src/data/work.ts).
 
 ## GitHub Pages
