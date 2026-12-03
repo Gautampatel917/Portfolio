@@ -25,7 +25,7 @@ export const profile: Profile = {
   slogan: { lead: "I turn requirements into", highlight: "reliable software." },
   motto: "Build. Debug. Optimise. Repeat.",
   email: "gautampatel.dev@gmail.com",
-  linkedIn: "https://www.linkedin.com/in/gautam-malaviya/",
+  linkedIn: "https://www.linkedin.com/in/gautam-malaviya-957bb924a/",
   gitHub: "https://github.com/Gautampatel917",
   cv: "/documents/Gautam-Malaviya-Resume.pdf",
   employer: "Encircle Technologies",
