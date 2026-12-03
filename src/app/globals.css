@@ -546,10 +546,11 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: .9
 .footer-brand .brand-mark { width: 30px; font-size: 1.15rem; }
 
 @keyframes appear { from { opacity: .7; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-@supports (animation-timeline: view()) {
+@keyframes view-in { from { opacity: .8; translate: 0 10px; } to { opacity: 1; translate: 0; } }
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 58%) {
   .reveal { animation: view-in linear both; animation-timeline: view(); animation-range: entry var(--reveal-offset, 0%) entry 58%; }
-  @keyframes view-in { from { opacity: .8; translate: 0 10px; } to { opacity: 1; translate: 0; } }
 }
+.reveal[data-revealed] { animation: view-in .36s ease-out both; }
 
 @media (max-width: 1200px) {
   .shell { width: calc(100% - 76px); }
@@ -654,7 +655,6 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: .9
   .contact-art > .floating { right: 8%; top: 18%; width: 32px; }
   .site-footer { flex-wrap: wrap; }
   .site-footer > span { display: none; }
-  .floating, .reveal:where(:not(#about *, .strengths-panel, .ai-skills-panel)) { animation: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

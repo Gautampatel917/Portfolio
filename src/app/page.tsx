@@ -2,6 +2,7 @@ import { BackgroundCanvas } from "@/components/illustrations";
 import { Navbar } from "@/components/navigation";
 import { PointerEffects } from "@/components/pointer-effects";
 import { About, Challenges, Contact, Experience, Footer, Hero, Skills, Work } from "@/components/portfolio";
+import { ScrollReveal } from "@/components/scroll-reveal";
 import { profile, siteUrl } from "@/data/profile";
 
 const person = {
@@ -20,6 +21,7 @@ export default function Home() {
     <a className="skip-link button" href="#main">Skip to content</a>
     <BackgroundCanvas />
     <PointerEffects />
+    <ScrollReveal />
     <Navbar brand={profile.brand} />
     <main id="main" tabIndex={-1}>
       <Hero />
