@@ -1,13 +1,20 @@
 .rocket-trail, .rocket-flame, .doodle-effect, .mascot-steam { opacity: 0; }
 [data-doodle] { overflow: visible; }
 .doodle-art, .doodle-effect, .doodle-bolt, .doodle-box-top { transform-box: fill-box; transform-origin: center; }
+.mascot-speaking-mouth,
+.mascot-call-audio path { transform-box: fill-box; transform-origin: center; }
+.mascot-speaking-mouth { scale: 1 .38; }
+.requirements-clipboard-check { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+.strength-message-line { stroke-dasharray: 1; }
+.strength-flag { transform-box: fill-box; transform-origin: left center; }
 
 @media (prefers-reduced-motion: no-preference) {
   .ai-skills-panel { --reveal-offset: 9%; }
 
   :is(
-    :is(.introduction, .focus-card, .speciality-card, .mindset-card, .avatar-card):focus-within [data-doodle],
-    :is(.capability-card, .challenge-card, .contact-card):focus-within [data-doodle]
+    .section-heading:hover .section-doodle,
+    :is(.introduction, .focus-card, .speciality-card, .mindset-card, .avatar-card):is(:hover, :focus-within) [data-doodle],
+    :is(.capability-card, .challenge-card, .contact-card):is(:hover, :focus-within) [data-doodle]
   ):not(.developer-avatar *) {
     .doodle-effect { animation: doodle-effect .8s ease-out; }
     &[data-doodle="rocket"] {
@@ -39,9 +46,9 @@
     &[data-doodle="mail"] .doodle-art { animation: doodle-mail .9s ease-out; }
   }
 
-  .brand:focus-visible > .brand-mark { animation: doodle-crown .6s ease-out; }
+  .brand:is(:hover, :focus-visible) > .brand-mark { animation: doodle-crown .6s ease-out; }
 
-  :is(.contact-card:focus-within, .capability-dialog[open]) {
+  :is(.avatar-card:hover, .about-avatar:hover, .contact-card:is(:hover, :focus-within), .capability-dialog[open]) {
     .mascot-wave { transform-origin: 185px 174px; animation: mascot-wave .88s ease-in-out; }
     .mascot-typing-hand { transform-origin: 202px 195px; animation: mascot-type .18s ease-in-out 4; }
     .mascot-code { animation: mascot-code .8s ease-in-out; }
@@ -64,6 +71,67 @@
     [data-pose="puzzle"] :is(.puzzle-second, .mascot-grip) { animation: puzzle-second .92s ease-in-out; }
     [data-pose="mail"] .mascot-prop { animation: mascot-mail 1.03s ease-in-out; }
   }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .years-card:hover .years-arrow { animation: icon-travel .55s ease-out; --icon-x: 6px; --icon-y: 6px; }
+  .introduction:hover .intro-kicker > svg,
+  .online-card:hover .hero-location > svg,
+  .contact-card:hover .contact-status > svg,
+  .about-facts li:hover > svg,
+  .skill-card:hover .skill-icon > svg,
+  .timeline-card:hover .timeline-icon > svg { animation: icon-travel .55s ease-out; }
+
+  :is(.strengths-grid, .ai-skills-grid) li { transition: translate .22s ease-out, box-shadow .22s ease-out; }
+  :is(.strengths-grid, .ai-skills-grid) li:hover { translate: 0 -3px; box-shadow: 2px 3px 0 var(--ink); }
+  .strengths-art:hover .mascot-speaking-mouth { animation: video-call-speaking 2.8s ease-in-out infinite; }
+  .strengths-art:hover .mascot-call-audio path { animation: video-call-audio .9s ease-in-out infinite alternate; }
+  .strengths-art:hover .mascot-call-audio path:nth-child(even) { animation-delay: -.4s; }
+  .strengths-art:hover .mascot-call-audio path:nth-child(3) { animation-delay: -.65s; }
+
+  .strengths-grid li:hover {
+    .strength-message-line { animation: strength-message .42s ease-out both; }
+    .strength-message-line:last-child { animation-delay: .14s; }
+    .requirements-clipboard-bullets { opacity: 0; transition: opacity .14s ease-out; }
+    .requirements-clipboard-check {
+      opacity: 1;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset .26s ease-out;
+    }
+    .requirements-clipboard-check:last-child { transition-delay: .18s; }
+    .strength-teammate { animation: strength-teammate .62s ease-in-out; }
+    .strength-teammate:last-child { animation-delay: .1s; }
+    .strength-magnifier { animation: strength-scan .76s ease-in-out; }
+    .strength-flag { animation: strength-flag-wave .7s ease-in-out; }
+  }
+}
+
+@keyframes icon-travel {
+  45% { translate: var(--icon-x, 3px) var(--icon-y, -3px); scale: 1.12; }
+}
+@keyframes strength-message {
+  from { stroke-dashoffset: .92; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes strength-teammate {
+  36% { translate: 0 -2px; }
+  68% { translate: 0 .5px; }
+}
+@keyframes strength-scan {
+  28% { translate: 2px -1px; }
+  64% { translate: -1.5px 1px; }
+}
+@keyframes strength-flag-wave {
+  26%, 68% { transform: skewY(-10deg) scaleX(.92); }
+  46%, 84% { transform: skewY(7deg); }
+}
+@keyframes video-call-speaking {
+  0%, 20%, 58%, 84%, 100% { scale: 1 .38; }
+  12%, 33%, 50%, 71% { scale: 1 1; }
+}
+@keyframes video-call-audio {
+  from { scale: 1 .46; }
+  to { scale: 1 1; }
 }
 
 @keyframes doodle-strike {

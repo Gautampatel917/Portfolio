@@ -76,23 +76,25 @@ export function StrengthIcon({ kind }: { kind: (typeof professionalStrengths)[nu
   const drawings = {
     communication: <>
       <path d="M5 3h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2Z" />
-      <path d="M7 8h10" />
-      <path d="M7 13h7" />
+      <path className="strength-message-line" d="M7 8h10" pathLength="1" />
+      <path className="strength-message-line" d="M7 13h7" pathLength="1" />
     </>,
     requirements: <>
       <path d="M9 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3" />
       <rect x="8" y="2" width="8" height="4" rx="1.5" />
       <path d="M13 11h3m-3 6h3" />
-      <path d="M8.5 11h.1m-.1 6h.1" />
-        </>,
-    collaboration: <>
-      <g><circle cx="8" cy="8" r="3" /><path d="M2 21v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2" /></g>
-      <g><circle cx="17.5" cy="9" r="2.5" /><path d="M17 15h.5a4.5 4.5 0 0 1 4.5 4.5V21" /></g>
+      <path className="requirements-clipboard-bullets" d="M8.5 11h.1m-.1 6h.1" />
+      <path className="requirements-clipboard-check" d="m6.75 11 1.5 1.5 2.5-3" pathLength="1" />
+      <path className="requirements-clipboard-check" d="m6.75 17 1.5 1.5 2.5-3" pathLength="1" />
     </>,
-    problemSolving: <g><circle cx="10" cy="10" r="6" /><path d="m14.25 14.25 5.5 5.5" /></g>,
+    collaboration: <>
+      <g className="strength-teammate"><circle cx="8" cy="8" r="3" /><path d="M2 21v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2" /></g>
+      <g className="strength-teammate"><circle cx="17.5" cy="9" r="2.5" /><path d="M17 15h.5a4.5 4.5 0 0 1 4.5 4.5V21" /></g>
+    </>,
+    problemSolving: <g className="strength-magnifier"><circle cx="10" cy="10" r="6" /><path d="m14.25 14.25 5.5 5.5" /></g>,
     ownership: <>
       <path d="M4 22V3" />
-      <path d="M4 4c6-4 10 4 16 0v10c-6 4-10-4-16 0" />
+      <path className="strength-flag" d="M4 4c6-4 10 4 16 0v10c-6 4-10-4-16 0" />
     </>,
   };
   return <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -132,7 +134,7 @@ export function DeveloperAvatar({ pose = "wave", label }: { pose?: Prop | "video
             <path d="M112 102c-15-11-23 5-13 17 3 4 7 5 13 5 7 21 27 29 45 24 16-4 27-18 29-36 13-3 15-19 7-21-2-1-5 0-8 2l-2-27c-15 8-27 5-41-2-4 12-15 19-29 20Z" fill="#FFC399" />
             <path d="M115 82c-4 12-2 18-2 29m-9-4 5 6m78-14 4-4M124 91l9-3m27-3 10 1m-28 23-2 7 7 1" fill="none" />
             {pose === "video-call" ? <>
-              <path d="M138 128q10 2 20-1-4 4-11 4-5 0-9-3Z" fill="#171717" stroke="none" />
+              <path className="mascot-speaking-mouth" d="M138 127q10 3 20-2-4 11-11 11-5 0-9-9Z" fill="#171717" stroke="none" />
               <path d="M176 48c16 5 22 19 22 42m0 19c0 12-9 17-25 17" fill="none" />
               <rect x="190" y="86" width="13" height="25" rx="6" fill="#5298F5" />
               <path d="M170 126h5" strokeWidth="5" />
@@ -183,7 +185,7 @@ export function DeveloperAvatar({ pose = "wave", label }: { pose?: Prop | "video
           <circle cx="242" cy="52" r="8" fill="#FFC399" />
           <path d="M228 74c0-15 28-15 28 0Z" fill="#83D994" />
           <path d="M232 84l-11 9v-9" fill="#FFF5DC" />
-          <g fill="none">
+          <g className="mascot-call-audio" fill="none">
             <path d="M216 119v6" /><path d="M224 114v16" /><path d="M232 110v24" /><path d="M240 116v12" />
           </g>
         </g>}
